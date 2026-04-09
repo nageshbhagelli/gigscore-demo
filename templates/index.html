@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GigScore | Predictive Credit Scoring</title>
+    <!-- Fix URL For flask -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="glass-container">
+        <header>
+            <h1>Unveil Your <span class="gradient-text">GigScore</span></h1>
+            <p>Enter your gig economy stats below to predict your default risk and credit score, fully powered by
+                Machine Learning & XAI.</p>
+        </header>
+
+        <form action="/predict" method="POST" class="gig-form">
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Platform Category</label>
+                    <select name="Platform_Category">
+                        <option value="Delivery">Delivery</option>
+                        <option value="RideSharing">RideSharing</option>
+                        <option value="Freelance">Freelance</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Tenure (Months)</label>
+                    <input type="number" step="1" name="Platform_Tenure_Months" value="24" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label>Avg Monthly Earnings (₹)</label>
+                    <input type="number" step="10" name="Average_Monthly_Earnings" value="35000" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label>Volatility Index (0 to 1)</label>
+                    <input type="number" step="0.01" name="Earnings_Volatility_Index" value="0.30" min="0" max="1" required>
+                </div>
+                <div class="form-group">
+                    <label>Active Days/Month</label>
+                    <input type="number" step="1" name="Active_Days_Per_Month" value="20" min="0" max="31" required>
+                </div>
+                <div class="form-group">
+                    <label>Avg Daily Hours Logged</label>
+                    <input type="number" step="0.1" name="Average_Daily_Hours_Logged" value="6.5" min="0" max="24" required>
+                </div>
+                <div class="form-group">
+                    <label>Task Completion Rate (0-1)</label>
+                    <input type="number" step="0.01" name="Task_Completion_Rate" value="0.95" min="0" max="1" required>
+                </div>
+                <div class="form-group">
+                    <label>Customer Rating (1-5)</label>
+                    <input type="number" step="0.1" name="Customer_Rating_Average" value="4.8" min="1" max="5" required>
+                </div>
+                <div class="form-group">
+                    <label>Avg Monthly Balance (₹)</label>
+                    <input type="number" step="10" name="Average_Monthly_Balance" value="12000" required>
+                </div>
+                <div class="form-group">
+                    <label>Inward Transactions/Month</label>
+                    <input type="number" step="1" name="Monthly_Inward_Transactions" value="45" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label>Essential Expenses Ratio</label>
+                    <input type="number" step="0.01" name="Essential_Expenses_Ratio" value="0.60" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label>Rent Consistency (1=Yes,0=No)</label>
+                    <input type="number" step="1" name="Rent_Payment_Consistency" value="1" min="0" max="1" required>
+                </div>
+                <div class="form-group">
+                    <label>Utility Bill Delays</label>
+                    <input type="number" step="1" name="Utility_Bill_Payment_Delays" value="0" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label>Savings to Income Ratio</label>
+                    <input type="number" step="0.01" name="Savings_to_Income_Ratio" value="0.15" required>
+                </div>
+                <div class="form-group">
+                    <label>Micro-Loan Utilization (0-1)</label>
+                    <input type="number" step="0.01" name="Micro_Loan_Utilization" value="0.20" min="0" max="1" required>
+                </div>
+                <div class="form-group">
+                    <label>Payment Delays (Last 90d)</label>
+                    <input type="number" step="1" name="Recent_Payment_Delays_90_Days" value="0" min="0" max="90" required>
+                </div>
+                <div class="form-group">
+                    <label>Recent Credit Inquiries</label>
+                    <input type="number" step="1" name="Credit_Inquiries_Count" value="1" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label>Income to Obligation Ratio</label>
+                    <input type="number" step="0.01" name="Income_to_Obligation_Ratio" value="1.5" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label>Wallet Freq (Count/Mo)</label>
+                    <input type="number" step="1" name="Wallet_Usage_Frequency" value="15" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label>Emergency Buffer (1=Yes)</label>
+                    <input type="number" step="1" name="Emergency_Buffer_Indicator" value="1" min="0" max="1" required>
+                </div>
+
+            </div>
+
+            <button type="submit" class="glow-button">Generate My GigScore</button>
+        </form>
+    </div>
+</body>
+
+</html>

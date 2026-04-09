@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GigScore Results</title>
+    <!-- CSS integration -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="glass-container dashboard">
+        <header>
+            <h1>Your Gig Profile <span class="gradient-text">Analyzed</span></h1>
+        </header>
+
+        <div class="results-grid">
+            <!-- Left Panel: Score Output -->
+            <div class="score-card">
+                <h2>Predictive GigScore</h2>
+                {% if gigscore >= 700 %}
+                    <div class="score-dial excellent">{{ gigscore }}</div>
+                    <p class="status">Excellent Outlook</p>
+                {% elif gigscore >= 600 %}
+                    <div class="score-dial good">{{ gigscore }}</div>
+                    <p class="status">Good Outlook</p>
+                {% else %}
+                    <div class="score-dial risky">{{ gigscore }}</div>
+                    <p class="status">At Risk</p>
+                {% endif %}
+                <p>Default Probability Risk: <strong>{{ prob_default }}%</strong></p>
+            </div>
+
+            <!-- AI Engine Output -->
+            <div class="ai-box">
+                <h3>XAI Explainability Engine</h3>
+                <p>The Machine Learning model derived your score precisely based on these impacts. Features driving your score directly to the right increase your default risk (bad). Features to the left decrease error risk (good).</p>
+                <div class="image-wrapper">
+                    <img src="{{ plot_url }}" alt="SHAP Waterfall Graph">
+                </div>
+            </div>
+        </div>
+
+        <div class="action-plan">
+            <h2>AI-Driven Suggestions to Improve</h2>
+            <ul>
+                {% for suggestion in suggestions %}
+                    <li>{{ suggestion }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px;">
+            <a href="/" class="glow-button outline">Analyze Another Profile</a>
+        </div>
+    </div>
+</body>
+</html>
