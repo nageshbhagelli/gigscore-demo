@@ -40,15 +40,6 @@ python app.py
 ```
 Open your locally hosted server in any browser via: **`http://127.0.0.1:5000`**
 
-### Re-Training the Model (Optional)
-If you wish to alter the base parameter training thresholds (utilizing your own configured CSV records):
-1. Make sure your raw dataset replaces `gig_credit_dataset_final.csv`.
-2. Run the decoupled training script to automatically update the deployment environment:
-```bash
-python train_model.py
-```
-*(This instantaneously modifies `model.pkl`, `scaler.pkl`, and `feature_columns.pkl` with the fresh engine data mapped explicitly for `app.py` ingestion).*
-
 ---
 
 ## 📁 Repository Architecture
